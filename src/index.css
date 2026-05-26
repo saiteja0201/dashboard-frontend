@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #F8FAFC;
+  --color-brand-navy-dark: #FFFFFF;
+  --color-brand-navy-light: #F1F5F9;
+  --color-brand-navy-lighter: #E2E8F0;
+  --color-brand-blue: #2563EB;
+  --color-brand-blue-electric: #0EA5E9;
+  --color-brand-blue-indigo: #6366F1;
+  --color-brand-blue-royal: #1D4ED8;
+  --color-brand-accent-amber: #D97706;
+  --color-brand-accent-emerald: #059669;
+  --color-brand-accent-rose: #E11D48;
+  
+  --color-slate-950: #FFFFFF;
+  --color-slate-900: #F8FAFC;
+  --color-slate-800: #F1F5F9;
+  --color-slate-750: #E2E8F0;
+  --color-slate-700: #CBD5E1;
+  --color-slate-600: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-400: #475569;
+  --color-slate-350: #3C4B5F;
+  --color-slate-300: #334155;
+  --color-slate-200: #1E293B;
+  --color-slate-100: #0F172A;
+  --color-slate-50: #020617;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  --animate-scroll-infinite: scroll-infinite 30s linear infinite;
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes scroll-infinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-brand-navy);
+    color: #1E293B;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    color: #0F172A;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Custom premium design system details */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.015);
+}
+
+.glass-panel-interactive {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.01);
+}
+
+.glass-panel-interactive:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(37, 99, 235, 0.25);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.08), 0 0 15px rgba(37, 99, 235, 0.03);
+}
+
+/* Grid layout background overlay */
+.bg-grid-overlay {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.015) 1px, transparent 1px);
+}
+
+.bg-cyber-grid {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.01) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.01) 1px, transparent 1px);
+}
+
+/* Glow orb helpers */
+.glow-orb {
+  filter: blur(140px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* Neon glow helper utilities */
+.neon-border-cyan { border: 1px solid rgba(14, 165, 233, 0.2); }
+.neon-border-emerald { border: 1px solid rgba(5, 150, 105, 0.2); }
+.neon-border-indigo { border: 1px solid rgba(99, 102, 241, 0.2); }
+.neon-border-amber { border: 1px solid rgba(217, 119, 6, 0.2); }
+.neon-border-rose { border: 1px solid rgba(225, 29, 72, 0.2); }
+
+.neon-glow-cyan { box-shadow: 0 0 20px rgba(14, 165, 233, 0.08); }
+.neon-glow-emerald { box-shadow: 0 0 20px rgba(5, 150, 105, 0.08); }
+.neon-glow-indigo { box-shadow: 0 0 20px rgba(99, 102, 241, 0.08); }
+.neon-glow-amber { box-shadow: 0 0 20px rgba(217, 119, 6, 0.08); }
+.neon-glow-rose { box-shadow: 0 0 20px rgba(225, 29, 72, 0.08); }
+
+/* Automated white-opacity scale overrides for light-themed dark grids */
+.border-white\/5 { border-color: rgba(15, 23, 42, 0.05) !important; }
+.border-white\/8 { border-color: rgba(15, 23, 42, 0.07) !important; }
+.border-white\/10 { border-color: rgba(15, 23, 42, 0.09) !important; }
+.border-white\/15 { border-color: rgba(15, 23, 42, 0.13) !important; }
+.border-white\/20 { border-color: rgba(15, 23, 42, 0.17) !important; }
+
+.bg-white\/2 { background-color: rgba(15, 23, 42, 0.015) !important; }
+.bg-white\/3 { background-color: rgba(15, 23, 42, 0.02) !important; }
+.bg-white\/5 { background-color: rgba(15, 23, 42, 0.04) !important; }
+.bg-white\/8 { background-color: rgba(15, 23, 42, 0.06) !important; }
+.bg-white\/10 { background-color: rgba(15, 23, 42, 0.08) !important; }
+
+/* Scanline radar animation */
+@keyframes radar-sweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.5s ease-in-out infinite;
+}
+
+/* Custom indicator pulses */
+@keyframes double-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.9; }
+}
+
+.indicator-pulse {
+  animation: double-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shimmer gradient effect */
+.shimmer-text {
+  background: linear-gradient(to right, #0F172A 20%, #2563EB 40%, #0EA5E9 60%, #0F172A 80%);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+
